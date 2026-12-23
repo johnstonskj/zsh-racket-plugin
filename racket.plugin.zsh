@@ -12,25 +12,24 @@
 # * `RACKET_USER`; the Racket user directory.
 #
 
-############################################################################
-# @section Lifecycle
-# @description Plugin lifecycle functions.
-#
+typeset -g RACKET_HOME
+typeset -g RACKET_USER
+typeset -g RACKET_VERSION
 
 racket_plugin_init() {
     builtin emulate -L zsh
 
     if [[ $OSTYPE = [Dd]arwin* ]] ; then
-        @zplugins_envvar_save racket RACKET_VERSION
-        typeset -g RACKET_VERSION=$(ls -d /Applications/Racket* |cut -d "v" -f 2 |sort -n |tail -1)
+        zplugins_envvar_save racket RACKET_VERSION
+        RACKET_VERSION=$(ls -d /Applications/Racket* |cut -d "v" -f 2 |sort -n |tail -1)
 
-        @zplugins_envvar_save racket RACKET_HOME
-        typeset -g RACKET_HOME="/Applications/Racket\ v${RACKET_VERSION}"
-        @zplugins_add_to_path racket "${RACKET_HOME}/bin"
+        zplugins_envvar_save racket RACKET_HOME
+        RACKET_HOME="/Applications/Racket\ v${RACKET_VERSION}"
+        zplugins_add_to_path racket "${RACKET_HOME}/bin"
         
-        @zplugins_envvar_save racket RACKET_USER
-        typeset -g RACKET_USER="${HOME}/Library/Racket/${RACKET_VERSION}"        
-        @zplugins_add_to_path racket "${RACKET_USER}/bin"
+        zplugins_envvar_save racket RACKET_USER
+        RACKET_USER="${HOME}/Library/Racket/${RACKET_VERSION}"        
+        zplugins_add_to_path racket "${RACKET_USER}/bin"
     fi
 }
 
@@ -39,8 +38,8 @@ racket_plugin_unload() {
     builtin emulate -L zsh
 
     if [[ $OSTYPE = [Dd]arwin* ]] ; then
-        @zplugins_envvar_restore racket RACKET_VERSION
-        @zplugins_envvar_restore racket RACKET_HOME
-        @zplugins_envvar_restore racket RACKET_USER
+        zplugins_envvar_restore racket RACKET_VERSION
+        zplugins_envvar_restore racket RACKET_HOME
+        zplugins_envvar_restore racket RACKET_USER
     fi
 }
